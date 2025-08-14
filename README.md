@@ -28,10 +28,9 @@ Lightweight logging for Arduino/ESP/PlatformIO projects with:
 #include <Arduino.h>
 #include <SPI.h>
 #include <SD.h>
-#include "configuration.h"  // for SD pin macros: SD_CLK, SD_MISO, SD_MOSI, SD_CS
 #include <HiLOG.h>
 
-// Optional timestamp provider
+// Optional timestamp provider, can be hooked to RTC call or NTP.
 static String TimestampProvider() { return String(millis()); }
 
 static bool MountSD()
@@ -119,6 +118,6 @@ void loop()
 
 ### Notes
 
-- File logging requires SD to be mounted before `SetLogFile`. See the example `MountSD()` using pins from `configuration.h`.
+- File logging requires SD to be mounted before `SetLogFile`. See the example `MountSD()` 
 - ANSI colors are applied to console output only, not file logs.
 - When `SetVerboseDetails(true)` is enabled, the macros capture file, line, and function automatically.
