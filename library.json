@@ -1,0 +1,18 @@
+{
+  "name": "HiLOG",
+  "version": "0.1.0",
+  "description": "Lightweight logging for Arduino/ESP/PlatformIO with levels, ANSI colors, and SD file logging.",
+  "keywords": ["logging", "log", "serial", "sd", "arduino", "esp"],
+  "homepage": "https://github.com/attahiruj/HiLOG",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Attahiru Jibril",
+      "email": "attahiruj@gmail.com",
+      "maintainer": true
+    }
+  ],
+  "frameworks": ["arduino"],
+  "platforms": ["*"],
+  "examples": "examples/*.ino"
+}
