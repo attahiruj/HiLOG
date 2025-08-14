@@ -62,6 +62,9 @@ public:
     static void Debug(const String &message, const char *file = nullptr, int line = 0, const char *function = nullptr);
     static void Verbose(const String &message, const char *file = nullptr, int line = 0, const char *function = nullptr);
 
+    // ESP-specific helper
+    static void LogResetReason();
+
 private:
     static void Write(HILOG_LEVEL level, const String &message, const char *file, int line, const char *function);
     static bool IsEnabledForConsole(HILOG_LEVEL level);

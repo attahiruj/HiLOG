@@ -24,6 +24,11 @@
  */
 
 #include "HiLOG.h"
+#if defined(ESP8266)
+#include <ESP.h>
+#elif defined(ESP32)
+#include <esp_system.h>
+#endif
 
 namespace
 {
@@ -307,4 +312,53 @@ const __FlashStringHelper *HiLOG::AnsiColor(HILOG_LEVEL level)
 const __FlashStringHelper *HiLOG::AnsiReset()
 {
   return F("\x1b[0m");
+}
+
+void HiLOG::LogResetReason()
+{
+#if defined(ESP8266)
+  String reason = ESP.getResetReason();
+  HiLOG::Info(String(F("Reset reason: ")) + reason);
+#elif defined(ESP32)
+  esp_reset_reason_t r = esp_reset_reason();
+  const char *reasonStr = "UNKNOWN";
+  switch (r)
+  {
+  case ESP_RST_POWERON:
+    reasonStr = "POWERON";
+    break;
+  case ESP_RST_EXT:
+    reasonStr = "EXT";
+    break;
+  case ESP_RST_SW:
+    reasonStr = "SW";
+    break;
+  case ESP_RST_PANIC:
+    reasonStr = "PANIC";
+    break;
+  case ESP_RST_INT_WDT:
+    reasonStr = "INT_WDT";
+    break;
+  case ESP_RST_TASK_WDT:
+    reasonStr = "TASK_WDT";
+    break;
+  case ESP_RST_WDT:
+    reasonStr = "WDT";
+    break;
+  case ESP_RST_DEEPSLEEP:
+    reasonStr = "DEEPSLEEP";
+    break;
+  case ESP_RST_BROWNOUT:
+    reasonStr = "BROWNOUT";
+    break;
+  case ESP_RST_SDIO:
+    reasonStr = "SDIO";
+    break;
+  default:
+    break;
+  }
+  HiLOG::Info(String(F("Reset reason: ")) + reasonStr);
+#else
+  HiLOG::Info(F("Reset reason logging not supported on this platform"));
+#endif
 }
